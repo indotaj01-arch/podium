@@ -19,7 +19,7 @@ canvas{display:block;position:fixed;inset:0;z-index:0;width:100%;height:100%;tou
 </head><body>
 <div id="ttl">Подиум BMW · Алмоси × Payk</div>
 <div id="ld">Загрузка…</div>
-<div id="bar"><button id="bCar" aria-pressed="false">Без машины</button><button id="bDz" aria-pressed="false">Без дизайна</button></div>
+<div id="bar"><button id="bCar" aria-pressed="false">С машиной</button><button id="bDz" aria-pressed="false">Без дизайна</button></div>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -122,10 +122,10 @@ let car=null;
     m.needsUpdate=true;}}});car=g.scene;car.visible=!noCar;s.add(car);dl.dispose();done();},undefined,e=>{console.error(e);done();});}
 
 // кнопки
-let noCar=false,noDz=false;
+let noCar=true,noDz=false;
 const bCar=document.getElementById('bCar'),bDz=document.getElementById('bDz');
 function apply(){window._sh=1;wake();if(car)car.visible=!noCar;panels.forEach(m=>m.visible=!noDz);frameG.visible=false;ghost.visible=false;blue.visible=noDz;shadowBody.visible=!noDz;labels.visible=noDz;
- bCar.setAttribute('aria-pressed',noCar);bDz.setAttribute('aria-pressed',noDz);}
+ bCar.setAttribute('aria-pressed',false);bCar.textContent=noCar?'С машиной':'Без машины';bDz.setAttribute('aria-pressed',noDz);}
 bCar.onclick=()=>{noCar=!noCar;apply();};bDz.onclick=()=>{noDz=!noDz;apply();};apply();
 
 addEventListener('resize',()=>{r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?50:40;cam.updateProjectionMatrix();});
